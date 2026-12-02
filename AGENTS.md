@@ -43,6 +43,7 @@ CI runs all four on every push and pull request.
 
 ## Releasing
 
-Publishing a GitHub release tagged `v<version>` publishes that version to npm (`release.yml`,
-npm Trusted Publishing: no token, provenance attached). The tag must match `version` in
-`package.json`, so bump it first, along with the version in the README's CDN example.
+Publishing a GitHub release tagged `v<version>` stages that version on npm (`release.yml`,
+`npm stage publish` with npm Trusted Publishing: no token, provenance attached). It goes live
+when a maintainer approves it on npmjs.com; until then nobody can install it. The tag must match
+`version` in `package.json`, so bump it first, along with the version in the README's CDN example.

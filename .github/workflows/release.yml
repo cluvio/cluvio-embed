@@ -1,8 +1,10 @@
 name: Release
 
-# Publishes to npm when a GitHub release is published. npm trusts this workflow
-# (Trusted Publishing, set on the package's npm settings page), so there is no
-# token to store, and npm attaches provenance on its own.
+# Stages the version on npm when a GitHub release is published. npm trusts this
+# workflow (Trusted Publishing, set on the package's npm settings page), so there
+# is no token to store, and npm attaches provenance on its own. The trusted
+# publisher may only stage: the version goes live when a maintainer approves it
+# on npmjs.com, with two-factor authentication.
 on:
   release:
     types: [published]
@@ -20,11 +22,12 @@ jobs:
         with:
           node-version: 22
           registry-url: https://registry.npmjs.org
-      # Trusted Publishing needs npm 11.5.1 or later; node 22 ships npm 10.
+      # Trusted Publishing and `npm stage publish` need npm 11.15 or later; node 22
+      # ships npm 10.
       - run: npm install -g npm@11
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
       # The release tag must match the version being published.
       - run: test "v$(node -p 'require("./package.json").version')" = "$GITHUB_REF_NAME"
-      - run: npm publish
+      - run: npm stage publish
